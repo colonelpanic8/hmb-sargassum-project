@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 270" fill="none">
+  <title>The floating barrier seen from the side</title>
+  <defs>
+    <pattern id="weave" width="23" height="21" patternUnits="userSpaceOnUse">
+      <path d="M0 0L23 21M0 21L23 0" stroke="#087582" stroke-width="1.9"/>
+    </pattern>
+    <g id="float">
+      <path d="M-24 4L-18-17Q0-23 18-17L24 4L19 15Q0 20-19 15Z" fill="#ff8363"/>
+      <path d="M-22-1L-19-10Q-1-14 19-10L22 0Q0-4-22-1Z" fill="#fff5d8"/>
+      <path d="M-24 4Q0-1 24 4L19 15Q0 20-19 15Z" fill="#c25440"/>
+      <path d="M-38 9Q-20 5 0 9T39 9L33 16Q15 23-12 16Z" fill="#a2f3d9"/>
+    </g>
+    <path id="fish" d="M0 0Q19-15 36 0Q19 15 0 0L-10 8L-9 0L-10-8Z"/>
+    <g id="school">
+      <use href="#fish"/>
+      <use href="#fish" transform="translate(-47 14) scale(.69)"/>
+      <use href="#fish" transform="translate(-14 27) scale(.84)"/>
+      <use href="#fish" transform="translate(46 19) scale(.68)"/>
+    </g>
+    <path id="rope" d="M-90 64Q-7 32 108 62T336 62T564 62T792 62T1020 62T1248 62T1476 62T1704 62"/>
+  </defs>
+  <path d="M0 35Q90 25 169 39T387 36T624 38T854 36T1087 38T1323 36T1600 33V270H0Z" fill="#71dec8"/>
+  <path d="M0 53Q60 41 108 57Q220 90 336 57T564 57T792 57T1020 57T1248 57T1476 57Q1555 78 1600 68V270H0Z" fill="#29bfbc"/>
+  <path d="M0 167Q133 201 260 178T526 172T840 179T1100 184T1350 177T1600 154V270H0Z" fill="#149ca9"/>
+  <path d="M0 216Q145 256 289 227T605 230T883 222T1165 235T1430 218L1600 229V270H0Z" fill="#0d8798"/>
+  <path d="M0 46Q54 47 108 62T336 62T564 62T792 62T1020 62T1248 62T1476 62Q1552 81 1600 77V152Q1530 171 1476 146Q1362 116 1248 146T1020 146T792 146T564 146T336 146T108 146Q57 132 0 131Z" fill="url(#weave)"/>
+  <use href="#rope" stroke="#075b64" stroke-width="6"/>
+  <use href="#rope" transform="translate(0 84)" stroke="#076772" stroke-width="4"/>
+  <use href="#float" transform="translate(-6 47)"/>
+  <use href="#float" transform="translate(108 62) rotate(13)"/>
+  <use href="#float" transform="translate(222 77)"/>
+  <use href="#float" transform="translate(336 62) rotate(-12)"/>
+  <use href="#float" transform="translate(450 47)"/>
+  <use href="#float" transform="translate(564 62) rotate(13)"/>
+  <use href="#float" transform="translate(678 77)"/>
+  <use href="#float" transform="translate(792 62) rotate(-12)"/>
+  <use href="#float" transform="translate(906 47)"/>
+  <use href="#float" transform="translate(1020 62) rotate(13)"/>
+  <use href="#float" transform="translate(1134 77)"/>
+  <use href="#float" transform="translate(1248 62) rotate(-12)"/>
+  <use href="#float" transform="translate(1362 47)"/>
+  <use href="#float" transform="translate(1476 62) rotate(13)"/>
+  <use href="#float" transform="translate(1590 77)"/>
+  <g stroke-linecap="round">
+    <path stroke="#fff4cb" stroke-width="5" d="M39 45H66M153 57H174M255 54H296M485 51H519M605 64H625M750 44H761M939 36H954M1177 63H1202M1408 47H1440M1525 59H1543"/>
+    <path stroke="#4fcec5" stroke-width="4" d="M39 212H68M88 202H129M503 191H537M901 200H946M986 210H1003M1212 191H1261M1494 227H1524"/>
+  </g>
+  <g fill="#085c69">
+    <use href="#school" transform="translate(278 207) rotate(-9)"/>
+    <use href="#school" transform="translate(1335 195) rotate(4) scale(-.8 .8)"/>
+  </g>
+  <use href="#school" transform="translate(716 209) rotate(-7) scale(.68)" fill="#85ead1"/>
+</svg>

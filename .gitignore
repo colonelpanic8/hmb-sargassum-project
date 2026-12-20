@@ -1,0 +1,9 @@
+.direnv/
+.worktrees/
+.envrc.local
+.envrc.override
+node_modules/
+dist/
+result
+result-*
+.DS_Store
