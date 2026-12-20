@@ -1,6 +1,5 @@
 (() => {
   const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
   const key = "hmb-appearance";
   const fileName = "hmb-appearance.json";
   const mode = (value) => (["light", "dark"].includes(value) ? value : null);
@@ -8,7 +7,7 @@
   let pending = Promise.resolve();
 
   function render() {
-    const theme = preference || (system.matches ? "dark" : "light");
+    const theme = preference ?? "dark";
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content =
       theme === "dark" ? "#074d54" : "#b6ecdf";
@@ -51,7 +50,6 @@
       .catch(() => {});
   }
 
-  system.addEventListener("change", render);
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(".modes")?.addEventListener("change", (event) => {
       const theme = event.target.value;

@@ -13,7 +13,7 @@ Run `just pages` and open `dist/pages/index.html` in a browser to see the full s
 
 ## Appearance
 
-The first visit follows the device setting. In the footer, the sun selects a shoreline view and the moon selects an aerial view of the bay. Use the arrow keys to change the selection when the controls have focus. Both views use Londrina Solid for headings and Hanken Grotesk for body copy.
+The site opens in dark mode until you choose a theme. Your choice carries across pages and future visits. In the footer, the sun selects a shoreline view and the moon selects an aerial view of the bay. Use the arrow keys to change the selection when the controls have focus. Both views use Londrina Solid for headings and Hanken Grotesk for body copy.
 
 A manual choice is saved as `{"theme":"light"}` or `{"theme":"dark"}` in `hmb-appearance.json` in the browser’s origin-private file system where supported. Local storage caches the choice for the first paint. The native radio controls and CSS also switch illustrations when JavaScript or storage is unavailable.
 

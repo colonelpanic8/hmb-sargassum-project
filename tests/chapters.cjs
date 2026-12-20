@@ -48,7 +48,8 @@ module.exports = async function checkChapters(browser) {
                   "h1",
                   "main#main",
                   "header .brand",
-                  "footer .modes",
+                  'footer .modes input[value="dark"][checked]',
+                  'meta[name="theme-color"][content="#074d54"]',
                   "footer .directory",
                 ].every((s) => doc.querySelectorAll(s).length === 1) &&
                 !doc.querySelector(
@@ -116,8 +117,9 @@ module.exports = async function checkChapters(browser) {
     "resources",
     "donate",
   ];
-  await page.getByRole("radio", { name: "Dark mode" }).check();
   for (const width of [1280, 375]) {
+    const mode = width === 1280 ? "Dark mode" : "Light mode";
+    if (width === 375) await page.getByRole("radio", { name: mode }).check();
     await page.setViewportSize({ width, height: 850 });
     for (const name of destinations) {
       const path = name + ".html";
@@ -128,7 +130,7 @@ module.exports = async function checkChapters(browser) {
         .locator('#navigation a[aria-current="page"][href="' + path + '"]')
         .waitFor({ state: "attached" });
       assert.ok(
-        await page.getByRole("radio", { name: "Dark mode" }).isChecked(),
+        await page.getByRole("radio", { name: mode }).isChecked(),
         path,
       );
       assert.ok(

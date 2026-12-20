@@ -48,6 +48,16 @@ async function checkHomepage(browser, file) {
       theme,
     );
     assert.ok(await mode(theme).isChecked());
+    assert.equal(
+      await page.locator('meta[name="theme-color"]').getAttribute("content"),
+      theme === "dark" ? "#074d54" : "#b6ecdf",
+    );
+    assert.equal(
+      await page
+        .locator("html")
+        .evaluate((root) => getComputedStyle(root).colorScheme),
+      theme,
+    );
     assert.equal(await page.locator(".bay").isVisible(), theme === "dark");
     assert.equal(
       await page.locator(".emblem .night").isVisible(),
@@ -63,8 +73,10 @@ async function checkHomepage(browser, file) {
     );
   }
 
-  await checkTheme("light");
+  await checkTheme("dark");
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await checkTheme("dark");
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await checkTheme("dark");
   await mode("light").click();
   await checkTheme("light");
@@ -161,11 +173,14 @@ async function checkHomepage(browser, file) {
 async function checkNativeSwitch(browser) {
   const page = await browser.newPage({
     javaScriptEnabled: false,
+    colorScheme: "light",
     reducedMotion: "reduce",
   });
   page.setDefaultTimeout(4500);
   await page.goto(pathToFileURL("dist/index.html").href);
-  for (const theme of ["dark", "light"]) {
+  assert.ok(await page.getByRole("radio", { name: "Dark mode" }).isChecked());
+  assert.ok(await page.locator(".bay").isVisible());
+  for (const theme of ["light", "dark"]) {
     await page.locator('.modes input[value="' + theme + '"]').click();
     assert.equal(await page.locator(".bay").isVisible(), theme === "dark");
     assert.equal(
@@ -202,18 +217,17 @@ async function checkPages(browser) {
       .getByRole("radiogroup", { name: "Appearance" })
       .isVisible(),
   );
-  assert.ok(await page.locator(".shoreline").isVisible());
-  await page.getByRole("radio", { name: "Dark mode" }).check();
-  await page.locator(".bay").waitFor();
+  assert.ok(await page.locator(".bay").isVisible());
+  await page.getByRole("radio", { name: "Light mode" }).check();
+  await page.locator(".shoreline").waitFor();
   await page.getByRole("link", { name: "Back to top", exact: true }).click();
   await page.waitForURL(base + "#top");
   assert.equal(await page.evaluate(() => window.scrollY), 0);
   await page.goto(base + "homepage.html#barrier");
   assert.ok(await page.locator("#barrier").isVisible());
-  assert.ok(await page.locator(".bay").isVisible());
+  assert.ok(await page.locator(".shoreline").isVisible());
 
   await page.goto(base + "preview.html");
-  await page.getByRole("button", { name: "Dark", exact: true }).click();
   await page.frameLocator("iframe").locator(".bay").waitFor();
   await page.getByRole("link", { name: "Logo" }).click();
   await page.waitForURL(base + "logo.html");
@@ -225,7 +239,7 @@ async function checkPages(browser) {
   await page.goto(base + "preview.html");
   await page.getByRole("link", { name: "Full homepage" }).click();
   await page.waitForURL(base + "index.html");
-  await page.locator(".bay").waitFor();
+  await page.locator(".shoreline").waitFor();
   await page.close();
   console.log(engine, "GitHub Pages project path passed");
 }
@@ -276,8 +290,6 @@ async function checkPreview(browser) {
       dark ? "rgb(7, 77, 84)" : "rgb(182, 236, 223)",
     );
   }
-  await expectMode("light");
-  await choose("dark");
   await expectMode("dark");
   await view("phone");
   await expectMode("dark");

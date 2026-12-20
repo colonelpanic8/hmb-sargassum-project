@@ -3,7 +3,8 @@ const display = document.getElementById("display");
 const logo = document.getElementById("logo");
 const themes = document.querySelectorAll("[data-theme]");
 const sizes = document.querySelectorAll("[data-size]");
-let theme = "light";
+let theme = document.querySelector('[data-theme][aria-pressed="true"]').dataset
+  .theme;
 
 function resize() {
   if (!display.hidden) {
