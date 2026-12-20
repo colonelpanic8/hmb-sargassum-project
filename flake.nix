@@ -16,9 +16,16 @@
       inherit (pkgs) lib;
       linux = pkgs.stdenv.hostPlatform.isLinux;
     in {
-      packages.default = pkgs.runCommand "half-moon-bay-site" {} ''
-        mkdir -p "$out"
-        cp -r ${./site}/. "$out/"
+      packages.default = pkgs.runCommand "half-moon-bay-site" {nativeBuildInputs = [pkgs.nodejs];} ''
+        cp -r ${./site} site
+        cp -r ${./scripts} scripts
+        cp -r ${./preview} preview
+        cp -r ${./brand} brand
+        cp ${./LICENSE} LICENSE
+        chmod -R u+w site
+        node scripts/standalone.mjs
+        node scripts/pages.mjs
+        mv dist/pages "$out"
       '';
       formatter = pkgs.alejandra;
       devShells.default = pkgs.mkShell ({

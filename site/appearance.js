@@ -53,7 +53,7 @@
 
   system.addEventListener("change", render);
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelector(".modes").addEventListener("change", (event) => {
+    document.querySelector(".modes")?.addEventListener("change", (event) => {
       const theme = event.target.value;
       preference = theme;
       render();

@@ -17,7 +17,7 @@ async function checkHomepage(browser, file) {
   page.setDefaultTimeout(4500);
   const mode = (theme) => page.locator('.modes input[value="' + theme + '"]');
   const menu = page.locator(".menu");
-  const nav = page.locator("nav");
+  const nav = page.locator("#navigation");
 
   await page.goto(pathToFileURL(file).href);
   await page.evaluate(() => document.fonts.ready);
@@ -138,15 +138,20 @@ async function checkHomepage(browser, file) {
   await page.keyboard.press("Escape");
   assert.equal(await nav.isVisible(), false);
   assert.ok(await menu.evaluate((el) => el === document.activeElement));
-  await menu.click();
-  await nav.getByText("The barrier").click();
-  assert.equal(await nav.isVisible(), false);
+  const linkBase = file.startsWith("dist/")
+    ? "https://colonelpanic8.github.io/hmb-sargassum-project/"
+    : "";
+  assert.equal(
+    await nav.getByText("The barrier").getAttribute("href"),
+    linkBase + "barrier.html",
+  );
+  await page.locator(".learn").click();
   assert.equal(new URL(page.url()).hash, "#barrier");
   await page.locator(".actions .support").click();
   assert.equal(new URL(page.url()).hash, "#support");
   assert.equal(
     await page.locator("#support .support").getAttribute("href"),
-    "https://www.hmbsargassumproject.com/donate",
+    linkBase + "donate.html",
   );
   assert.deepEqual(errors, []);
   await page.close();
@@ -187,10 +192,22 @@ async function checkPages(browser) {
   });
 
   await page.goto(base);
-  assert.equal(await page.locator("iframe").count(), 0);
+  assert.equal(
+    await page.locator("iframe, .tools, header input, header select").count(),
+    0,
+  );
+  assert.ok(
+    await page
+      .locator("footer")
+      .getByRole("radiogroup", { name: "Appearance" })
+      .isVisible(),
+  );
   assert.ok(await page.locator(".shoreline").isVisible());
   await page.getByRole("radio", { name: "Dark mode" }).check();
   await page.locator(".bay").waitFor();
+  await page.getByRole("link", { name: "Back to top", exact: true }).click();
+  await page.waitForURL(base + "#top");
+  assert.equal(await page.evaluate(() => window.scrollY), 0);
   await page.goto(base + "homepage.html#barrier");
   assert.ok(await page.locator("#barrier").isVisible());
   assert.ok(await page.locator(".bay").isVisible());
@@ -290,6 +307,7 @@ async function checkPreview(browser) {
     await checkNativeSwitch(browser);
     await checkPreview(browser);
     await checkPages(browser);
+    await require("./chapters.cjs")(browser);
   } finally {
     await browser.close();
   }

@@ -41,7 +41,13 @@ function pageWithControls(path) {
   );
 }
 
-const frame = pageWithControls("preview/frame.js").replace(
+const onlineLinks = (source) =>
+  source.replace(
+    /href="([a-z0-9-]+\.html)/g,
+    'href="https://colonelpanic8.github.io/hmb-sargassum-project/$1',
+  );
+
+const frame = onlineLinks(pageWithControls("preview/frame.js")).replace(
   "</head>",
   "<style>html{scrollbar-width:none}</style></head>",
 );
@@ -59,5 +65,8 @@ const preview = read("preview/template.html")
   );
 
 mkdirSync("dist", { recursive: true });
-writeFileSync("dist/index.html", pageWithControls("site/appearance.js"));
+writeFileSync(
+  "dist/index.html",
+  onlineLinks(pageWithControls("site/appearance.js")),
+);
 writeFileSync("dist/preview.html", preview);

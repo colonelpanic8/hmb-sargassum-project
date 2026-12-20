@@ -1,6 +1,21 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 
-mkdirSync("dist/pages", { recursive: true });
+rmSync("dist/pages", { recursive: true, force: true });
+cpSync("site", "dist/pages", { recursive: true });
+
+const home = readFileSync("site/index.html", "utf8");
+const header = home
+  .match(/<a class="skip"[\s\S]*?<\/header>/)[0]
+  .replace('href="#top" title="Back to top"', 'href="index.html" title="Home"');
+const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0];
 const unlistedPage = (name) =>
   readFileSync("dist/" + name + ".html", "utf8").replace(
     "<head>",
@@ -33,8 +48,72 @@ const gallery = unlistedPage("preview")
       <a href="https://github.com/colonelpanic8/hmb-sargassum-project">GitHub</a>
     </footer>`,
   );
-copyFileSync("dist/index.html", "dist/pages/index.html");
-write("homepage.html", unlistedPage("index"));
+for (const file of readdirSync("site")) {
+  if (!file.endsWith(".html") || file === "index.html") continue;
+  const article = readFileSync("site/" + file, "utf8");
+  const section = article.match(/data-section="([^"]+)"/)[1];
+  const url = 'href="' + section + '.html"';
+  const nav = header.replace(
+    url,
+    url +
+      (file === section + ".html"
+        ? ' aria-current="page"'
+        : ' aria-current="true"'),
+  );
+  write(
+    file,
+    article
+      .replace("</head>", '<script src="navigation.js" defer></script></head>')
+      .replace('<body id="top">', () => '<body id="top">' + nav)
+      .replace("</body>", () => footer + "</body>"),
+  );
+}
+write(
+  "homepage.html",
+  home.replace("<head>", '<head><meta name="robots" content="noindex">'),
+);
+// Older project bookmarks that now share a single section or page.
+const previousPaths = {
+  about: "about-3",
+  team: "team-4",
+  "team-3": "team-4",
+  callrequest: "call-request",
+  "copy-of-home": "index",
+  "copy-of-home-1": "executive-summary",
+  "copy-of-pledges-1": "pledges",
+  eat: "faq-desktop",
+  faq: "faq-desktop",
+  "no-call": "pledge-form#next",
+  "no-call-np": "opsfunding#formula",
+  oldpledges: "pledges",
+  "plans-pricing": "pledge-support#properties",
+  "pledge-thanks": "pledge-form#next",
+  "pledges-by-building": "donationsbybuilding#records",
+  potential: "donationsbybuilding#potential",
+  relax: "solutions",
+  updates: "news-project-updates",
+  "payment-options": "donationpaymentoptions",
+  "problems/environmental-issues": "problems-environmental-issues",
+  "problems/health-issues": "problems-health-issues",
+  "problems/impact-on-local-economy": "problems-impact-on-local-economy",
+  "problems/impact-on-property-owners": "problems-impact-on-property-owners",
+  "problems/tourism-issues": "problems-tourism-issues",
+};
+mkdirSync("dist/pages/problems");
+for (const [from, destination] of Object.entries(previousPaths)) {
+  const [file, id] = destination.split("#");
+  const target =
+    (from.includes("/") ? "../" : "") + file + ".html" + (id ? "#" + id : "");
+  write(
+    from + ".html",
+    `<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half Moon Bay Sargassum Project</title>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${target}">
+</head><body><a href="${target}">Continue to Half Moon Bay</a></body></html>`,
+  );
+}
+
 write("preview.html", gallery);
 write(".nojekyll", "");
 for (const theme of ["light", "dark"]) {
