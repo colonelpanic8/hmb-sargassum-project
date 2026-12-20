@@ -1,5 +1,12 @@
 # Half Moon Bay Sargassum Project
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../site/assets/identity/mark-dark.svg">
+  <img src="../site/assets/identity/mark-light.svg" width="180" alt="Turtle inside the crescent bay, with a floating barrier and sargassum">
+</picture>
+
+[Download the SVG and PNG kit](https://github.com/colonelpanic8/hmb-sargassum-project/releases/latest/download/Half-Moon-Bay-logo-kit.zip)
+
 Use **on-light** for white, mint or sand backgrounds and **on-dark** for teal or other dark backgrounds. The two versions keep the same silhouette. The buoy line changes colour so it stays visible.
 
 | File      | Use                                                                            |

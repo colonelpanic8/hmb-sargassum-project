@@ -33,7 +33,7 @@
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
 }
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], :has(.modes input[value="dark"]:checked)) {
   color-scheme: dark;
   --sky: var(--lagoon);
   --heading: var(--sand);
@@ -45,6 +45,17 @@
   --panel-ink: var(--light);
   --deep: #052e38;
   --selected: var(--sand);
+  .day {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .night {
+    opacity: 1;
+    visibility: visible;
+  }
+  .cutaway {
+    filter: brightness(0.75) saturate(0.9);
+  }
 }
 * {
   box-sizing: border-box;
@@ -183,7 +194,7 @@ a.support:focus-visible {
   display: none;
 }
 
-.modes:not([hidden]) {
+.modes {
   display: flex;
   align-items: center;
   border-radius: 99px;
@@ -192,24 +203,40 @@ a.support:focus-visible {
   padding: 3px;
   gap: 2px;
 }
-.modes button {
+.modes label {
+  position: relative;
   width: clamp(36px, 2.8vw, 2.75rem);
   aspect-ratio: 1;
   border-radius: 50%;
   display: grid;
   place-items: center;
 }
-.modes button:hover {
+.modes input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.modes svg {
+  position: relative;
+  pointer-events: none;
+}
+.modes input:hover {
   background: color-mix(in srgb, var(--heading) 12%, transparent);
 }
-.modes [aria-pressed="true"],
-.modes [aria-pressed="true"]:hover {
-  color: var(--ink);
+.modes input:checked {
   background: var(--selected);
 }
-.modes button:focus-visible {
+.modes input:checked + svg {
+  color: var(--ink);
+}
+.modes input:focus-visible {
+  outline: 3px solid var(--heading);
   outline-offset: 1px;
-  outline-color: var(--heading);
 }
 
 .intro {
@@ -292,14 +319,9 @@ h1 {
   transform: translateY(-50%);
   max-width: 50%;
 }
-.night,
-[data-theme="dark"] .day {
+.night {
   opacity: 0;
   visibility: hidden;
-}
-[data-theme="dark"] .night {
-  opacity: 1;
-  visibility: visible;
 }
 .explanation {
   background: var(--panel);
@@ -342,9 +364,6 @@ h2 {
   min-width: 860px;
   margin-left: 50%;
   transform: translateX(-50%);
-}
-[data-theme="dark"] .cutaway {
-  filter: brightness(0.75) saturate(0.9);
 }
 .giving {
   --copy: var(--light);
@@ -534,7 +553,7 @@ h2 {
   .learn svg {
     display: none;
   }
-  .modes button {
+  .modes label {
     width: 32px;
   }
 }

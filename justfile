@@ -1,7 +1,7 @@
 default:
     @just --list
 
-format_files := "site/*.html site/*.css site/*.js scripts/*.mjs tests/*.cjs README.md AGENTS.md brand/README.md .github/workflows/ci.yml"
+format_files := "site/*.html preview/*.html site/*.css site/*.js preview/*.js scripts/*.mjs tests/*.cjs README.md AGENTS.md brand/README.md .github/workflows/ci.yml"
 
 fmt:
     alejandra flake.nix
@@ -12,7 +12,7 @@ fmt-check:
     prettier --check {{format_files}}
 
 lint:
-    for file in site/*.js scripts/*.mjs tests/*.cjs; do node --check "$file" || exit 1; done
+    for file in site/*.js preview/*.js scripts/*.mjs tests/*.cjs; do node --check "$file" || exit 1; done
 
 build:
     node scripts/standalone.mjs

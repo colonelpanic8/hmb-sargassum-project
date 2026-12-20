@@ -15,7 +15,7 @@ async function checkHomepage(browser, file) {
     errors.push(request.url().slice(0, 100)),
   );
   page.setDefaultTimeout(4500);
-  const mode = (theme) => page.locator('[data-mode="' + theme + '"]');
+  const mode = (theme) => page.locator('.modes input[value="' + theme + '"]');
   const menu = page.locator(".menu");
   const nav = page.locator("nav");
 
@@ -47,11 +47,7 @@ async function checkHomepage(browser, file) {
       (value) => document.documentElement.dataset.theme === value,
       theme,
     );
-    assert.equal(await mode(theme).getAttribute("aria-pressed"), "true");
-    assert.equal(
-      await page.locator('[data-mode][aria-pressed="true"]').count(),
-      1,
-    );
+    assert.ok(await mode(theme).isChecked());
     assert.equal(await page.locator(".bay").isVisible(), theme === "dark");
     assert.equal(
       await page.locator(".emblem .night").isVisible(),
@@ -103,7 +99,7 @@ async function checkHomepage(browser, file) {
           h1.offsetHeight / parseFloat(getComputedStyle(h1).lineHeight),
         );
         const outside = [
-          ...document.querySelectorAll("a:not(.skip), button, h1, p"),
+          ...document.querySelectorAll("a:not(.skip), button, input, h1, p"),
         ]
           .filter((el) => {
             const rect = el.getBoundingClientRect();
@@ -132,6 +128,11 @@ async function checkHomepage(browser, file) {
   }
 
   await page.setViewportSize({ width: 375, height: 800 });
+  await mode("dark").focus();
+  await page.keyboard.press("ArrowLeft");
+  await checkTheme("light");
+  await page.keyboard.press("ArrowRight");
+  await checkTheme("dark");
   await menu.click();
   assert.ok(await nav.isVisible());
   await page.keyboard.press("Escape");
@@ -152,6 +153,91 @@ async function checkHomepage(browser, file) {
   console.log(engine, file, "passed");
 }
 
+async function checkNativeSwitch(browser) {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+  });
+  page.setDefaultTimeout(4500);
+  await page.goto(pathToFileURL("dist/index.html").href);
+  for (const theme of ["dark", "light"]) {
+    await page.locator('.modes input[value="' + theme + '"]').click();
+    assert.equal(await page.locator(".bay").isVisible(), theme === "dark");
+    assert.equal(
+      await page.locator(".shoreline").isVisible(),
+      theme === "light",
+    );
+  }
+  await page.close();
+  console.log(engine, "native controls without JavaScript passed");
+}
+
+async function checkPreview(browser) {
+  const { readFileSync } = require("node:fs");
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("https://preview.test/", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<iframe width="728" height="710" sandbox="allow-scripts"></iframe>',
+    }),
+  );
+  await page.goto("https://preview.test/");
+  await page.locator("iframe").evaluate(
+    (el, html) => {
+      el.srcdoc = html;
+    },
+    readFileSync("dist/preview.html", "utf8"),
+  );
+  const gallery = page.frameLocator("iframe");
+  const site = gallery.frameLocator("iframe");
+  const choose = (theme) =>
+    gallery.locator('[data-theme="' + theme + '"]').click();
+  const view = (device) =>
+    gallery.locator('[data-size="' + device + '"]').click();
+
+  async function expectMode(theme) {
+    const dark = theme === "dark";
+    await gallery
+      .locator('[data-theme="' + theme + '"][aria-pressed="true"]')
+      .waitFor();
+    await site.locator(dark ? ".bay" : ".shoreline").waitFor();
+    assert.equal(
+      await site.locator(dark ? ".shoreline" : ".bay").isVisible(),
+      false,
+    );
+    assert.ok(
+      await site.locator('.modes input[value="' + theme + '"]').isChecked(),
+    );
+    assert.equal(
+      await site
+        .locator("body")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+      dark ? "rgb(7, 77, 84)" : "rgb(182, 236, 223)",
+    );
+  }
+  await expectMode("light");
+  await choose("dark");
+  await expectMode("dark");
+  await view("phone");
+  await expectMode("dark");
+  await site.locator('.modes input[value="light"]').click();
+  await expectMode("light");
+  await view("logo");
+  assert.ok(await gallery.locator("#logo .light").isVisible());
+  await choose("dark");
+  assert.ok(await gallery.locator("#logo .dark").isVisible());
+  await view("desktop");
+  await expectMode("dark");
+  await choose("light");
+  await expectMode("light");
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(engine, "sandboxed preview passed");
+}
+
 (async () => {
   const browser = await playwright[engine].launch(
     engine === "chromium" ? { channel: "chromium" } : {},
@@ -160,6 +246,8 @@ async function checkHomepage(browser, file) {
     for (const file of ["site/index.html", "dist/index.html"]) {
       await checkHomepage(browser, file);
     }
+    await checkNativeSwitch(browser);
+    await checkPreview(browser);
   } finally {
     await browser.close();
   }

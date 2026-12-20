@@ -85,13 +85,15 @@
           >Donate
         </a>
       </nav>
-      <div class="modes" role="group" aria-label="Appearance" hidden>
-        <button
-          data-mode="light"
-          type="button"
-          aria-label="Light mode"
-          title="Light mode"
-        >
+      <div class="modes" role="radiogroup" aria-label="Appearance">
+        <label title="Light mode">
+          <input
+            type="radio"
+            name="appearance"
+            value="light"
+            aria-label="Light mode"
+            checked
+          />
           <svg
             viewBox="0 0 24 24"
             width="22"
@@ -107,13 +109,14 @@
               d="M12 1.6v2.3m0 16.2v2.3M1.6 12h2.3m16.2 0h2.3M4.65 4.65l1.6 1.6m11.5 11.5 1.6 1.6M4.65 19.35l1.6-1.6m11.5-11.5 1.6-1.6"
             />
           </svg>
-        </button>
-        <button
-          data-mode="dark"
-          type="button"
-          aria-label="Dark mode"
-          title="Dark mode"
-        >
+        </label>
+        <label title="Dark mode">
+          <input
+            type="radio"
+            name="appearance"
+            value="dark"
+            aria-label="Dark mode"
+          />
           <svg
             viewBox="0 0 24 24"
             width="22"
@@ -133,7 +136,7 @@
               stroke="none"
             />
           </svg>
-        </button>
+        </label>
       </div>
     </header>
     <main id="main">

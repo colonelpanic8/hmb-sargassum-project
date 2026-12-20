@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Half Moon Bay · Appearance and layout</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        color: var(--foreground, CanvasText);
+        font-family: var(--font-sans, system-ui, sans-serif);
+      }
+      .tools,
+      .buttons,
+      button {
+        display: flex;
+        align-items: center;
+      }
+      .tools {
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 0 0 10px;
+      }
+      .buttons {
+        background: var(--secondary, color-mix(in srgb, CanvasText 7%, Canvas));
+        padding: 3px;
+        gap: 2px;
+        border-radius: calc(var(--radius, 9px) + 2px);
+      }
+      button {
+        color: inherit;
+        font: 500 13px/1 var(--font-sans, system-ui, sans-serif);
+        background: none;
+        cursor: pointer;
+        border: 0;
+        padding: 0 13px;
+        height: 32px;
+        gap: 6px;
+        border-radius: var(--radius, 9px);
+      }
+      button:hover {
+        background: var(--muted, color-mix(in srgb, CanvasText 12%, Canvas));
+      }
+      button[aria-pressed="true"] {
+        background: var(--background, Canvas);
+        box-shadow: 0 1px 3px
+          color-mix(in srgb, var(--foreground, CanvasText) 13%, transparent);
+        font-weight: 600;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--ring, Highlight);
+      }
+      button svg {
+        height: 16px;
+        width: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #display {
+        border-radius: var(--radius, 9px);
+        overflow: hidden;
+        margin-inline: auto;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1280 / 760;
+      }
+      #display[data-device="phone"] {
+        max-width: 321px;
+        aspect-ratio: 375/747;
+      }
+      iframe {
+        display: block;
+        position: absolute;
+        border: none;
+        transform-origin: 0 0;
+        top: 0;
+        left: 0;
+      }
+      #logo {
+        border-radius: var(--radius, 9px);
+        padding: 16px;
+        background: #b6ecdf;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1280/760;
+      }
+      #logo[data-ink="dark"] {
+        background: #074d54;
+      }
+      #logo img {
+        width: 80%;
+        display: block;
+      }
+      #logo[data-ink="dark"] .light,
+      #logo[data-ink="light"] .dark {
+        display: none;
+      }
+      @media (max-width: 535px) {
+        button {
+          font-size: 12px;
+          padding: 0 9px;
+        }
+        button[data-size] svg {
+          display: none;
+        }
+      }
+      @media (max-width: 400px) {
+        button {
+          padding: 0 7px;
+          gap: 4px;
+        }
+        button svg {
+          width: 14px;
+          height: 14px;
+        }
+        .buttons {
+          gap: 0;
+        }
+      }
+      @media (max-width: 338px) {
+        .buttons button {
+          padding: 0 6px;
+        }
+        button svg {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tools">
+        <div class="buttons" role="group" aria-label="Appearance">
+          <button data-theme="light" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4.4" />
+              <path
+                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              /></svg
+            >Light
+          </button>
+          <button data-theme="dark" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M20.8 14.6A9.1 9.1 0 0 1 10 3a7.6 7.6 0 0 0 10.8 11.6Z"
+              />
+              <path d="M17 2v7m-3.5-3.5h7" /></svg
+            >Dark
+          </button>
+        </div>
+        <div class="buttons" role="group" aria-label="Preview">
+          <button data-size="desktop" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8m-4-4v4" /></svg
+            >Desktop
+          </button>
+          <button data-size="phone" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="5.5" y="1.5" width="13" height="21" rx="2.5" />
+              <path d="M11 19.2h2" /></svg
+            >Phone
+          </button>
+          <button data-size="logo" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2 9V3h6m8 0h6v6M2 15v6h6m8 0h6v-6" />
+              <circle cx="12" cy="12" r="5" /></svg
+            >Logo
+          </button>
+        </div>
+      </div>
+      <div id="display">
+        <iframe
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+          title="Half Moon Bay Sargassum Project"
+          width="1280"
+          height="760"
+        ></iframe>
+      </div>
+      <div id="logo" data-ink="light" hidden>
+        <img
+          class="light"
+          src="../brand/logo-light.svg"
+          alt="Half Moon Bay Sargassum Project logo on mint"
+        />
+        <img
+          class="dark"
+          src="../brand/logo-dark.svg"
+          alt="Half Moon Bay Sargassum Project logo on teal"
+        />
+      </div>
+    </main>
+    <script src="gallery.js"></script>
+  </body>
+</html>

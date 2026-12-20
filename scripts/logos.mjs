@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -30,7 +30,13 @@ try {
   }
   await exportLogo(identity + "icon.svg", "favicon", 512, 512);
   await exportLogo("site/assets/half-moon.svg", "illustration", 1448, 1240);
-  copyFileSync("brand/README.md", out + "/README.md");
+  const guide = readFileSync("brand/README.md", "utf8")
+    .replace("../site/assets/identity/mark-dark.svg", "on-dark/mark-dark.svg")
+    .replace(
+      "../site/assets/identity/mark-light.svg",
+      "on-light/mark-light.svg",
+    );
+  writeFileSync(out + "/README.md", guide);
   copyFileSync("LICENSE", out + "/LICENSE");
 } finally {
   await browser.close();
