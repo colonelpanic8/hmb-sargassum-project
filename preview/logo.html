@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Half Moon Bay · Logo</title>
+    <meta name="robots" content="noindex" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 880px;
+        margin: 16px auto;
+        padding: 0 14px;
+      }
+      main {
+        display: grid;
+        gap: 10px;
+      }
+      figure {
+        margin: 0;
+        background: #074d54;
+        padding: 16px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        min-height: clamp(200px, 42vw, 305px);
+      }
+      figure + figure {
+        background: #b6ecdf;
+        min-height: clamp(110px, 26vw, 185px);
+      }
+      img {
+        display: block;
+        width: clamp(176px, 35vw, 252px);
+      }
+      figure + figure img {
+        width: 85%;
+        max-width: 492px;
+      }
+      @media (max-width: 500px) {
+        figure + figure img {
+          width: 96%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <figure>
+        <img
+          src="mark-dark.svg"
+          alt="Half Moon Bay’s turtle, palm, dotted barrier and seaweed mark"
+        />
+      </figure>
+      <figure>
+        <img src="logo-light.svg" alt="Half Moon Bay Sargassum Project" />
+      </figure>
+    </main>
+  </body>
+</html>

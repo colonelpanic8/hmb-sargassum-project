@@ -17,6 +17,9 @@ lint:
 build:
     node scripts/standalone.mjs
 
+pages: build
+    node scripts/pages.mjs
+
 logos:
     node scripts/logos.mjs
 

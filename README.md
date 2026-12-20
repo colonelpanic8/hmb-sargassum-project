@@ -3,6 +3,8 @@
   <img src="brand/logo-light.svg" width="360" alt="Half Moon Bay Sargassum Project">
 </picture>
 
+[Try both designs](https://colonelpanic8.github.io/hmb-sargassum-project/) · [View the logo](https://colonelpanic8.github.io/hmb-sargassum-project/logo.html)
+
 A responsive homepage for the community project in Akumal, Mexico. Open [site/index.html](site/index.html) directly in a browser. The page loads its type and illustrations locally. Project resources and donations link to the existing website.
 
 [Project downloads](https://github.com/colonelpanic8/hmb-sargassum-project/releases/latest) include the standalone homepage, the interactive comparison, and the [logo kit](brand/README.md). The comparison lets you try either colour scheme at desktop and phone sizes without changing your saved preference.
@@ -21,6 +23,7 @@ Use `direnv allow` or `nix develop` to enter the pinned toolchain.
 | ------------ | ----------------------------------------------------------------------------------------------- |
 | `just check` | Check formatting, syntax, theme switching, navigation and layout in Chromium.                   |
 | `just build` | Bundle the homepage in `dist/index.html` and the interactive comparison in `dist/preview.html`. |
+| `just pages` | Build the GitHub Pages comparison and logo views in `dist/pages/`.                              |
 | `just logos` | Export the [logo kit](brand/README.md) to `dist/logos/` with transparent PNGs and SVGs.         |
 | `nix build`  | Package the static site with separate assets.                                                   |
 
