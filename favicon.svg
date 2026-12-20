@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -16 144 144" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 128 128" fill="none">
   <title>Half Moon Bay Sargassum Project</title>
-  <rect x="-8" y="-16" width="144" height="144" rx="24" fill="#b6ecdf"/>
+  <circle cx="60" cy="56" r="54" fill="#b6ecdf"/>
   <path fill="#f5aa43" d="M60 2a54 54 0 0 0 0 108Q18 93 18 56T60 2Z"/>
   <path fill="#20c8ab" d="M60 4C35 8 17 30 17 56s18 48 43 52Z"/>
   <path fill="#18b9ca" d="M60 11C46 18 31 31 31 56s14 40 29 45Z"/>
