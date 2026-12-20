@@ -3,7 +3,7 @@
   <img src="brand/logo-light.svg" width="360" alt="Half Moon Bay Sargassum Project">
 </picture>
 
-[Try both designs](https://colonelpanic8.github.io/hmb-sargassum-project/) · [View the logo](https://colonelpanic8.github.io/hmb-sargassum-project/logo.html)
+[Visit the homepage](https://colonelpanic8.github.io/hmb-sargassum-project/) · [Compare the designs](https://colonelpanic8.github.io/hmb-sargassum-project/preview.html) · [View the logo](https://colonelpanic8.github.io/hmb-sargassum-project/logo.html)
 
 A responsive homepage for the community project in Akumal, Mexico. Open [site/index.html](site/index.html) directly in a browser. The page loads its type and illustrations locally. Project resources and donations link to the existing website.
 
@@ -23,8 +23,12 @@ Use `direnv allow` or `nix develop` to enter the pinned toolchain.
 | ------------ | ----------------------------------------------------------------------------------------------- |
 | `just check` | Check formatting, syntax, theme switching, navigation and layout in Chromium.                   |
 | `just build` | Bundle the homepage in `dist/index.html` and the interactive comparison in `dist/preview.html`. |
-| `just pages` | Build the GitHub Pages comparison and logo views in `dist/pages/`.                              |
+| `just pages` | Build the public homepage, comparison and logo views in `dist/pages/`.                          |
 | `just logos` | Export the [logo kit](brand/README.md) to `dist/logos/` with transparent PNGs and SVGs.         |
 | `nix build`  | Package the static site with separate assets.                                                   |
 
 The fonts are distributed under the SIL Open Font License. The license files are in [site/assets/fonts](site/assets/fonts).
+
+## GitHub Pages
+
+The root of the `gh-pages` branch contains the output of `just pages`. The site opens at `index.html`. The previous `homepage.html` URL still works, including links to sections of the page. Keep links between pages relative so they work under the project's GitHub Pages path.

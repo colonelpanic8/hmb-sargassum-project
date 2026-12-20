@@ -23,7 +23,7 @@ pages: build
 logos:
     node scripts/logos.mjs
 
-test: build
+test: pages
     node tests/homepage.cjs
 
 check: fmt-check lint test

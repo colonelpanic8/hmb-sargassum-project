@@ -172,6 +172,47 @@ async function checkNativeSwitch(browser) {
   console.log(engine, "native controls without JavaScript passed");
 }
 
+async function checkPages(browser) {
+  const base = "https://pages.test/hmb-sargassum-project/";
+  const page = await browser.newPage({
+    colorScheme: "light",
+    reducedMotion: "reduce",
+  });
+  page.setDefaultTimeout(5000);
+  await page.route("https://pages.test/**", (route) => {
+    const url = route.request().url();
+    if (!url.startsWith(base)) return route.fulfill({ status: 404 });
+    const file = url.slice(base.length) || "index.html";
+    return route.fulfill({ path: "dist/pages/" + file });
+  });
+
+  await page.goto(base);
+  assert.equal(await page.locator("iframe").count(), 0);
+  assert.ok(await page.locator(".shoreline").isVisible());
+  await page.getByRole("radio", { name: "Dark mode" }).check();
+  await page.locator(".bay").waitFor();
+  await page.goto(base + "homepage.html#barrier");
+  assert.ok(await page.locator("#barrier").isVisible());
+  assert.ok(await page.locator(".bay").isVisible());
+
+  await page.goto(base + "preview.html");
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await page.frameLocator("iframe").locator(".bay").waitFor();
+  await page.getByRole("link", { name: "Logo" }).click();
+  await page.waitForURL(base + "logo.html");
+  await page.waitForFunction(
+    () =>
+      document.images.length > 0 &&
+      [...document.images].every((image) => image.naturalWidth > 0),
+  );
+  await page.goto(base + "preview.html");
+  await page.getByRole("link", { name: "Full homepage" }).click();
+  await page.waitForURL(base + "index.html");
+  await page.locator(".bay").waitFor();
+  await page.close();
+  console.log(engine, "GitHub Pages project path passed");
+}
+
 async function checkPreview(browser) {
   const { readFileSync } = require("node:fs");
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -248,6 +289,7 @@ async function checkPreview(browser) {
     }
     await checkNativeSwitch(browser);
     await checkPreview(browser);
+    await checkPages(browser);
   } finally {
     await browser.close();
   }

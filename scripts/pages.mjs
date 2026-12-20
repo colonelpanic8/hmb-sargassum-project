@@ -1,14 +1,14 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 mkdirSync("dist/pages", { recursive: true });
-const page = (name) =>
+const unlistedPage = (name) =>
   readFileSync("dist/" + name + ".html", "utf8").replace(
     "<head>",
     '<head><meta name="robots" content="noindex">',
   );
 const write = (name, html) => writeFileSync("dist/pages/" + name, html);
 
-const gallery = page("preview")
+const gallery = unlistedPage("preview")
   .replace(
     "</head>",
     `<style>
@@ -28,16 +28,14 @@ const gallery = page("preview")
     "</main>",
     `</main>
     <footer><strong>Half Moon Bay design preview</strong>
-      <a href="homepage.html">Full homepage</a>
+      <a href="index.html">Full homepage</a>
       <a href="logo.html">Logo</a>
       <a href="https://github.com/colonelpanic8/hmb-sargassum-project">GitHub</a>
     </footer>`,
   );
-write("index.html", gallery);
-write(
-  "homepage.html",
-  page("index").replace("<title>", "<title>Design preview · "),
-);
+copyFileSync("dist/index.html", "dist/pages/index.html");
+write("homepage.html", unlistedPage("index"));
+write("preview.html", gallery);
 write(".nojekyll", "");
 for (const theme of ["light", "dark"]) {
   copyFileSync(
