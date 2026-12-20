@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 410" fill="none">
+  <title>A field guide to sargassum and a magnifying lens</title>
+  <defs>
+    <path id="spark" fill="#fff5d1" d="M0-14Q2-1 12 0Q2 2 0 14Q-2 1-12 0Q-2-1 0-14Z"/>
+    <g id="weed">
+      <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M2 47Q-2 10 4-13Q7-28 6-46M1 24Q-19 14-26-6M2 4Q23-11 28-30M4-10Q-12-20-15-33M1 34Q22 24 27 4"/>
+      </g>
+      <g fill="currentColor">
+        <path d="M6-32Q-4-47 8-60Q14-46 6-32M5-25Q9-43 23-44Q21-32 5-25M2 3Q-13-3-12-17Q0-14 2 3M-9-22Q-27-22-34-35Q-15-34-9-22M-14-29Q-26-37-21-50Q-11-45-14-29M-20 5Q-40 3-44-13Q-27-9-20 5M-8 19Q-26 22-35 11Q-20 9-8 19M-9 18Q-23 1-16-7Q-6 3-9 18M12-4Q9-17 19-27Q23-14 12-4M17-10Q31-25 45-19Q34-8 17-10M27-23Q25-40 39-43Q39-29 27-23M3 17Q12 0 25 0Q17 14 3 17M20 18Q30 4 44 12Q38 20 20 18M6 32Q21 24 34 30Q21 38 6 32M2 44Q-19 43-23 30Q-6 31 2 44"/>
+        <circle cx="-2" cy="-27" r="4.4"/><circle cx="-25" cy="-6" r="5"/>
+        <circle cx="28" cy="3" r="4.5"/><circle cx="36" cy="-28" r="3.8"/>
+        <circle cx="9" cy="21" r="4"/><circle cx="-16" cy="-15" r="3.5"/>
+      </g>
+    </g>
+  </defs>
+  <circle cx="314" cy="206" r="171" fill="#ffbb46"/>
+  <path d="M64 157Q76 123 146 129L290 104L431 87L524 134L498 300L288 345L119 310Z" fill="#0c827d"/>
+  <g transform="rotate(-9 300 205)">
+    <path d="M95 88H509V337H307L283 348L263 337H95Z" fill="#075864"/>
+    <path d="M109 72Q202 47 294 96Q391 50 495 80V318Q390 294 294 333Q219 299 109 309Z" fill="#ffdc92"/>
+    <path d="M116 62Q205 45 294 96L294 319Q205 272 116 295Z" fill="#fff6d7"/>
+    <path d="M294 96Q380 51 483 72V303Q371 285 294 319Z" fill="#ffebba"/>
+    <path d="M167 104H236M167 263H249M342 235H443M343 256H412M342 277H393" stroke="#12a694" stroke-linecap="round" stroke-width="7"/>
+    <use href="#weed" color="#a45c2b" transform="translate(205 189) scale(1.20) rotate(-16)"/>
+    <path d="M250 298L276 308V371L261 353L250 360Z" fill="#fb6953"/>
+    <path d="M345 141Q394 117 432 145Q389 177 345 141L325 155V125Z" fill="#1899b7"/>
+    <circle cx="410" cy="142" r="4" fill="#083f51"/>
+  </g>
+  <circle cx="398" cy="162" r="88" fill="#6bdddb" fill-opacity=".42" stroke="#074954" stroke-width="17"/>
+  <path d="M339 144Q352 101 396 100" stroke="#fffbdf" stroke-width="10" stroke-linecap="round"/>
+  <path d="M461 225L547 312" stroke="#074954" stroke-width="18"/>
+  <path d="M483 248L552 317" stroke="#ff795d" stroke-width="33" stroke-linecap="round"/>
+  <path d="M486 242L547 303" stroke="#ffbc95" stroke-width="7" stroke-linecap="round"/>
+  <use href="#spark" x="76" y="208"/><use href="#spark" x="149" y="58"/><use href="#spark" x="529" y="97"/>
+</svg>
